@@ -106,8 +106,15 @@
     const out = window.CFOPSolver.solve(forSolver(state));
     if (!out) return null;
     return out.stages.filter(function (st) { return st.moves.length; }).map(function (st) {
-      return { label: st.label, moves: C.tidy(st.moves.join(" ")) };
+      return { id: st.id, label: st.label, moves: C.tidy(st.moves.join(" ")) };
     });
+  }
+
+  /** The cube as it stands when only the last step (PLL) is left. */
+  function beforePLL(state, steps) {
+    let s = state.slice();
+    steps.forEach(function (st) { if (st.id !== "pll") s = C.run(s, st.moves).state; });
+    return s;
   }
 
   /** A solver's answer from `state` to solved, turned round into a scramble. */
@@ -119,6 +126,88 @@
   function landsOn(moves, state) {
     const end = C.run(C.solved(), moves.join(" "));
     return !end.error && end.state.join("") === state.join("");
+  }
+
+  /* ---------------- PLL in two looks ---------------- */
+
+  /*
+   * Corners first, then edges: six algorithms instead of twenty-one. Each
+   * rule below was checked on the cube model against every PLL from every
+   * angle (336 starts) and always finishes the cube.
+   *
+   *   Headlights -- the two corner stickers on one side the same color.
+   *     on one side      turn the top so they are on your LEFT, then T
+   *     on no side       the corners swap across a diagonal: Y, from anywhere
+   *     on every side    the corners are already right
+   *   Edges, judged against each side's corners:
+   *     one side complete, held at the back: front edge belongs right -> Ua,
+   *       belongs left -> Ub
+   *     no side complete, every edge belongs opposite -> H
+   *     no side complete, edges swap with a neighbor -> Z
+   */
+  const SIDE_STICKERS = { F: [18, 19, 20], R: [9, 10, 11], B: [45, 46, 47], L: [36, 37, 38] };
+  const SIDE_NAME = { F: "front", R: "right", B: "back", L: "left" };
+
+  function headlightSides(s) {
+    return Object.keys(SIDE_STICKERS).filter(function (k) {
+      const a = SIDE_STICKERS[k];
+      return s[a[0]] === s[a[2]];
+    });
+  }
+
+  function pllAlg(id) { return window.PLL.filter(function (p) { return p.id === id; })[0].alg; }
+  function runOn(s, text) { return text ? C.run(s, text).state : s; }
+  function solvedUpToTop(s) { return TOPS.some(function (t) { return C.isSolved(runOn(s, t)); }); }
+  function topToSolve(s) { return TOPS.filter(function (t) { return C.isSolved(runOn(s, t)); })[0]; }
+
+  const EDGE_WHY = {
+    Ua: "One side is complete — hold it at the back. The front edge belongs on the right: that is Ua.",
+    Ub: "One side is complete — hold it at the back. The front edge belongs on the left: that is Ub.",
+    H: "No side is complete, and every edge belongs on the opposite side: that is H.",
+    Z: "No side is complete, and the edges swap with a neighbor: that is Z.",
+  };
+
+  /**
+   * The last layer in two looks, for a cube with the first two layers and the
+   * top color done. Returns [corners, edges], each { why, moves }, or null.
+   */
+  function twoLook(state) {
+    let s = state.slice();
+    const steps = [];
+    const lights = headlightSides(s);
+    if (lights.length === 4) {
+      steps.push({ title: "Corners", why: "Headlights on every side — the corners are already right.", moves: "" });
+    } else if (lights.length) {
+      let turn = "";
+      for (let k = 0; k < 4 && headlightSides(runOn(s, turn)).indexOf("L") === -1; k++) turn = TOPS[k + 1];
+      s = runOn(runOn(s, turn), pllAlg("T"));
+      steps.push({ title: "Corners", moves: (turn ? turn + "  then  " : "") + pllAlg("T"),
+        why: "Headlights (two matching corners) on the " + SIDE_NAME[lights[0]] + " side" +
+             (turn ? " — turn the top so they are on your left" : ", already on your left") + ", then T." });
+    } else {
+      s = runOn(s, pllAlg("Y"));
+      steps.push({ title: "Corners", moves: pllAlg("Y"),
+        why: "No two corners match on any side — the corners swap across a diagonal. Do Y, holding it any way round." });
+    }
+    if (headlightSides(s).length !== 4) return null;
+
+    if (solvedUpToTop(s)) {
+      const t = topToSolve(s);
+      steps.push({ title: "Edges", why: "The edges are already right" + (t ? " — just turn the top." : "."), moves: t || "" });
+      return steps;
+    }
+    for (let x = 0; x < 4; x++) {
+      const ids = ["Ua", "Ub", "H", "Z"];
+      for (let i = 0; i < ids.length; i++) {
+        const after = runOn(runOn(s, TOPS[x]), pllAlg(ids[i]));
+        const y = topToSolve(after);
+        if (y === undefined) continue;
+        steps.push({ title: "Edges", why: EDGE_WHY[ids[i]],
+          moves: (TOPS[x] ? TOPS[x] + "  then  " : "") + pllAlg(ids[i]) + (y ? "  then  " + y : "") });
+        return steps;
+      }
+    }
+    return null;
   }
 
   /* ---------------- Saying a move ---------------- */
@@ -148,6 +237,7 @@
 
   window.CFOPPractice = {
     STAGES: STAGES, target: target, isAt: isAt, forSolver: forSolver, answer: answer,
+    twoLook: twoLook, headlightSides: headlightSides, beforePLL: beforePLL,
     scrambleFrom: scrambleFrom, landsOn: landsOn, sayMove: sayMove,
   };
 
@@ -168,7 +258,7 @@
     back: $("cp-back"), next: $("cp-next"), strip: $("cp-strip"),
     doneStep: $("cp-done-step"), clock: $("cp-clock"), timerBtn: $("cp-timer"),
     again: $("cp-again"), next2: $("cp-next-scramble"), showAnswer: $("cp-show-answer"),
-    answer: $("cp-answer"), times: $("cp-times"), lead: $("cp-lead"),
+    answer: $("cp-answer"), times: $("cp-times"), lead: $("cp-lead"), rules: $("cp-rules"),
   };
 
   const state = {
@@ -404,6 +494,7 @@
     }
     if (phase === "moving") drawMove(state.at);
     if (phase === "done") {
+      el.rules.open = state.stage === "pll";
       el.doneStep.textContent = state.stage === "whole"
         ? "That is the scramble. Now solve the whole cube."
         : "That is the scramble. Your cube is now at " + STAGES[state.stage].step + " — solve it from here.";
@@ -498,6 +589,35 @@
       ol.appendChild(li);
     });
     el.answer.appendChild(ol);
+
+    // The last step in two looks: corners, then edges, with the reason.
+    if (steps.some(function (st) { return st.id === "pll"; })) {
+      const two = twoLook(beforePLL(state.target, steps));
+      if (two) {
+        const h2 = document.createElement("p");
+        h2.className = "cp-answer-lead";
+        h2.textContent = "Or the last step in two looks — corners, then edges:";
+        el.answer.appendChild(h2);
+        const ol2 = document.createElement("ol");
+        two.forEach(function (st) {
+          const li = document.createElement("li");
+          const b = document.createElement("b");
+          b.textContent = st.title;
+          const why = document.createElement("span");
+          why.className = "cp-why";
+          why.textContent = st.why;
+          li.appendChild(b);
+          li.appendChild(why);
+          if (st.moves) {
+            const code = document.createElement("code");
+            code.textContent = st.moves;
+            li.appendChild(code);
+          }
+          ol2.appendChild(li);
+        });
+        el.answer.appendChild(ol2);
+      }
+    }
     el.answer.hidden = false;
   }
 

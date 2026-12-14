@@ -96,7 +96,12 @@
       id: "pll-two", stage: "pll", ids: ["T", "Y", "Ua", "Ub", "H", "Z"], title: "Two-look PLL",
       why: "Last step: slide the top pieces home. Same trick — corners first, " +
            "then edges, six algorithms instead of twenty-one.",
-      how: "T and Y sort the corners. Ua, Ub, H and Z sort the edges. Learn " +
+      how: "Corners first. Look for headlights — two matching corners on one " +
+           "side. On one side: turn the top so they are on your left, then T. " +
+           "On no side at all: the corners swap diagonally, so do Y from any " +
+           "side. On every side: the corners are done. Then the edges: one side " +
+           "complete, hold it at the back and do Ua or Ub; none complete, H if " +
+           "every edge belongs opposite, Z if they swap with a neighbor. Learn " +
            "these six and you are a CFOP solver.",
       milestone: "You can now solve any cube with CFOP. Time yourself — " +
                  "under a minute is normal here, and it only goes down from now.",

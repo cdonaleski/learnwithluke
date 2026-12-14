@@ -93,6 +93,23 @@
           </div>
           <p class="cp-keys">Space starts and stops the timer</p>
           <p class="cp-times" id="cp-times"></p>
+          <!-- How to do the last step with six algorithms: what to look for. -->
+          <details class="cp-rules" id="cp-rules">
+            <summary>PLL in two looks — what to look for</summary>
+            <p><b>1 · Corners.</b> Look at the two corners on each side. Two the same color are <b>headlights</b>.</p>
+            <ul>
+              <li><b>Headlights on one side:</b> turn the top until they are on your <b>left</b>, then do <b>T</b>.</li>
+              <li><b>No corners match on any side:</b> the corners swap across a diagonal — do <b>Y</b>, holding it any way round.</li>
+              <li><b>Headlights on every side:</b> the corners are done. Go to the edges.</li>
+            </ul>
+            <p><b>2 · Edges.</b> Compare each side’s middle with its corners.</p>
+            <ul>
+              <li><b>One side complete:</b> hold it at the <b>back</b>. Front edge belongs on the right — <b>Ua</b>. On the left — <b>Ub</b>.</li>
+              <li><b>No side complete, every edge belongs opposite:</b> <b>H</b>.</li>
+              <li><b>No side complete, edges swap with a neighbor:</b> <b>Z</b>.</li>
+            </ul>
+            <p class="cp-rules-foot">Then turn the top to line it up. “Show the answer” gives the exact moves for this scramble.</p>
+          </details>
           <div class="cp-answer" id="cp-answer" hidden></div>
           <div class="game-actions cp-after">
             <button type="button" class="btn btn-secondary" id="cp-next-scramble">🔀 Next scramble</button>
