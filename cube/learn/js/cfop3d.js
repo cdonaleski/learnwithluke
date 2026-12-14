@@ -18,8 +18,13 @@
 
   const C = window.CubeMath;
 
+  /*
+   * A real cube held the CFOP way -- yellow on top, green facing you -- has
+   * orange on the right and red on the left. (White on top, green in front,
+   * red is on the right; turning it over to put yellow on top swaps them.)
+   */
   const STICKER_HEX = {
-    U: 0xffd500, D: 0xffffff, F: 0x009b48, B: 0x0046ad, L: 0xff5800, R: 0xb71234,
+    U: 0xffd500, D: 0xffffff, F: 0x009b48, B: 0x0046ad, L: 0xb71234, R: 0xff5800,
   };
   const BODY_HEX = 0x1c1a17;
   const AXIS_INDEX = { x: 0, y: 1, z: 2 };

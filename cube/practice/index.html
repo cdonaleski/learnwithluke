@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CFOP Practice — a scramble that takes your cube straight to the step you want to practice (F2L, OLL or PLL), walked through one turn at a time, then a timer. On Learn With Luke">
+  <title>CFOP Practice · Learn With Luke</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/game.css">
+  <link rel="stylesheet" href="css/practice.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" class="game-page cp-page">
+    <header class="tool-bar">
+      <a href="../index.html" class="tool-bar-back" title="All of The Cube"><span aria-hidden="true">←</span><span class="tool-bar-back-label">Cube</span></a>
+      <h1 class="tool-bar-title">🎯 CFOP Practice</h1>
+      <details class="tool-more">
+        <summary>How it works</summary>
+        <div class="tool-more-body">
+          <p>Pick the step you want to practice. The page works out a scramble — ordinary turns, like a competition scramble — that takes a <strong>solved</strong> cube straight to that step. Follow it one turn at a time, then solve from there against the clock.</p>
+          <p>Every scramble is checked before you see it: done on a solved cube, it lands exactly where it says. The answer, if you want it, uses the same algorithms as Learn CFOP.</p>
+          <p>Choosing “Any I have marked as learnt” uses the cases you ticked on the Learn CFOP page.</p>
+        </div>
+      </details>
+    </header>
+
+    <!-- What to practice, all on one line. -->
+    <section class="game-panel cp-setup" aria-label="What to practice">
+      <div class="cp-setup-row">
+        <span class="cp-label">Practice</span>
+        <div class="chips" id="cp-stage" role="group" aria-label="Which step"></div>
+      </div>
+      <div class="cp-setup-row" id="cp-case-row" hidden>
+        <label class="cp-label" for="cp-case">Case</label>
+        <select id="cp-case"></select>
+      </div>
+      <div class="cp-setup-row">
+        <button type="button" class="btn btn-secondary" id="cp-new">🔀 New scramble</button>
+        <p class="cp-status" id="cp-status" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <!-- The cube beside the instruction, so the eye never leaves the move. -->
+    <div class="cp-bench">
+      <section class="game-panel cp-cube" aria-label="The cube">
+        <div class="cp-3d" id="cp-3d" aria-label="The cube, turning as the scramble is done"></div>
+        <p class="cp-hold">Yellow on top · green facing you</p>
+        <button type="button" class="cp-link" id="cp-net-toggle" aria-expanded="false" aria-controls="cp-net">Show all six sides</button>
+        <div class="cp-net" id="cp-net" hidden></div>
+      </section>
+
+      <section class="game-panel cp-walk" aria-live="polite">
+        <!-- Before the first turn -->
+        <div id="cp-ready">
+          <h2>Get ready</h2>
+          <ol class="cp-steps">
+            <li>Start with your cube <strong>solved</strong>.</li>
+            <li>Hold it with <strong>yellow on top</strong> and <strong>green facing you</strong>.</li>
+            <li>Do each turn as it shows, then press <strong>Next</strong> (or the space bar).</li>
+          </ol>
+          <p class="cp-lead" id="cp-lead"></p>
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary" id="cp-start">Start the scramble ▶</button>
+          </div>
+        </div>
+
+        <!-- One turn at a time -->
+        <div id="cp-moving" hidden>
+          <p class="cp-count" id="cp-count"></p>
+          <p class="cp-move" id="cp-move"></p>
+          <p class="cp-say" id="cp-say"></p>
+          <div class="game-actions">
+            <button type="button" class="btn btn-secondary" id="cp-back">◀ Back</button>
+            <button type="button" class="btn btn-primary" id="cp-next">Next ▶</button>
+          </div>
+          <p class="cp-keys">Space or → for the next turn · ← to go back</p>
+        </div>
+
+        <!-- Scrambled: now solve it -->
+        <div id="cp-done" hidden>
+          <h2>Now solve it</h2>
+          <p id="cp-done-step"></p>
+          <p class="cp-clock" id="cp-clock">0.00</p>
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary" id="cp-timer">▶ Start the timer</button>
+            <button type="button" class="btn btn-secondary" id="cp-show-answer">Show the answer</button>
+          </div>
+          <p class="cp-keys">Space starts and stops the timer</p>
+          <p class="cp-times" id="cp-times"></p>
+          <div class="cp-answer" id="cp-answer" hidden></div>
+          <div class="game-actions cp-after">
+            <button type="button" class="btn btn-secondary" id="cp-next-scramble">🔀 Next scramble</button>
+            <button type="button" class="btn btn-secondary" id="cp-again">↺ This scramble again</button>
+          </div>
+        </div>
+
+        <div class="cp-strip" id="cp-strip" aria-label="The whole scramble"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../js/nav.js"></script>
+  <script src="../../vendor/three.min.js"></script>
+  <script src="../../vendor/OrbitControls.js"></script>
+  <script src="../../vendor/cubejs/cube.js"></script>
+  <script src="../../vendor/cubejs/solve.js"></script>
+  <script src="../../vendor/cubejs/async.js"></script>
+  <script src="../learn/js/cube.js"></script>
+  <script src="../learn/js/diagram.js"></script>
+  <script src="../learn/js/f2l.js"></script>
+  <script src="../learn/js/oll.js"></script>
+  <script src="../learn/js/pll.js"></script>
+  <script src="../learn/js/cfop-solver.js"></script>
+  <script src="../learn/js/cfop3d.js"></script>
+  <script src="js/practice.js"></script>
+</body>
+</html>

@@ -16,8 +16,10 @@
 
   const C = window.CubeMath;
 
+  // Yellow on top and green in front puts orange on the right and red on the
+  // left, as on a real cube -- see cfop3d.js.
   const COLOURS = {
-    U: "#ffd500", D: "#ffffff", F: "#009b48", B: "#0046ad", L: "#ff5800", R: "#b71234",
+    U: "#ffd500", D: "#ffffff", F: "#009b48", B: "#0046ad", L: "#b71234", R: "#ff5800",
   };
   const DULL = "#8a8580";
 

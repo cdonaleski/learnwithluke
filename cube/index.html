@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .cube-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.2rem 0 0; }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -21,6 +24,11 @@
       <h1 id="page-title">The Cube</h1>
       <p class="hero-subtitle">
         Get one solved, then learn to do it yourself — and eventually, fast.
+      </p>
+      <!-- The thing you come back to every day, one tap from the top. -->
+      <p class="cube-quick">
+        <a class="btn btn-primary" href="practice/index.html">🎯 CFOP Practice</a>
+        <a class="btn btn-secondary" href="learn/index.html">🧠 Learn CFOP</a>
       </p>
     </section>
 
@@ -43,6 +51,13 @@
           <h3 class="card-title">Learn CFOP</h3>
           <p class="card-text">The method speedcubers actually use. All 119 cases drawn, every algorithm steppable a move at a time on a cube that turns.</p>
           <span class="card-tag">Learn it</span>
+        </a>
+
+        <a href="practice/index.html" class="card card--puzzles">
+          <span class="card-icon" aria-hidden="true">🎯</span>
+          <h3 class="card-title">CFOP Practice</h3>
+          <p class="card-text">A scramble that takes your cube straight to the step you want — F2L, OLL or PLL, any case or one you pick. Follow it a turn at a time, then solve it against the clock.</p>
+          <span class="card-tag">Practice it</span>
         </a>
 
         <a href="club/index.html" class="card card--puzzles" rel="nofollow">
