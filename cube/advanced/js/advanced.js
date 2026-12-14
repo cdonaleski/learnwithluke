@@ -85,7 +85,14 @@
     search: document.getElementById("search"),
   };
 
-  const firstStage = Object.keys(STAGES)[0];
+  // A link can open a set directly: index.html?set=coll
+  const firstStage = (function () {
+    try {
+      const asked = new URLSearchParams(window.location.search).get("set");
+      if (STAGES[asked]) return asked;
+    } catch (err) { /* fine */ }
+    return Object.keys(STAGES)[0];
+  })();
 
   const state = {
     stage: firstStage,

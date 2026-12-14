@@ -1,0 +1,53 @@
+/* Algorithm Sets */
+
+.al-page { max-width: 1050px; }
+
+.al-total { padding: 0.9rem 1.1rem; }
+.al-total-line { margin: 0 0 0.5rem; font-weight: 600; }
+
+.al-bar { display: block; height: 0.45rem; border-radius: 999px; background: #ece6dc; overflow: hidden; }
+.al-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--color-purple); }
+.al-bar--big { height: 0.65rem; max-width: 30rem; }
+.al-bar--big > span { width: 0; transition: width 0.4s ease; }
+
+.al-section { margin: 1.4rem 0 0; }
+.al-head { margin: 0 0 0.6rem; }
+.al-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; }
+.al-head p { margin: 0.15rem 0 0; color: var(--color-text-muted); }
+
+.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0.8rem; }
+
+.al-tile {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  border: 2px solid #e8e2d8;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt, #fff);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.al-tile:hover, .al-tile:focus-visible { border-color: var(--color-purple); transform: translateY(-2px); outline: none; }
+.al-tile.is-done { border-color: #bfe6d6; background: #f4fbf8; }
+.al-tile.is-done .al-bar > span { background: #2f9e78; }
+
+.al-pic { flex: none; width: 5.2rem; }
+.al-pic .cube-diagram { width: 100%; }
+.al-emoji { flex: none; width: 3rem; font-size: 2rem; text-align: center; }
+
+.al-body { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1; }
+.al-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.15; }
+.al-full { display: block; font-family: var(--font-body, inherit); font-weight: 600; font-size: 0.82rem; color: var(--color-text-muted); }
+.al-text { font-size: 0.9rem; line-height: 1.4; }
+.al-count { font-size: 0.85rem; color: var(--color-text-muted); }
+.al-count b { color: var(--color-text); }
+.al-ways { color: var(--color-purple); font-weight: 700; }
+.al-body .al-bar { margin-top: 0.15rem; }
+
+@media (max-width: 560px) {
+  .al-grid { grid-template-columns: minmax(0, 1fr); }
+  .al-pic { width: 4.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .al-tile, .al-bar--big > span { transition: none; } }

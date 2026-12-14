@@ -95,6 +95,11 @@
   };
 
   function savedStage() {
+    // A link can open a step directly: index.html?step=oll
+    try {
+      const asked = new URLSearchParams(window.location.search).get("step");
+      if (STAGES[asked]) return asked;
+    } catch (err) { /* fine */ }
     try {
       const s = window.localStorage.getItem(STAGE_KEY);
       return STAGES[s] ? s : "f2l";
@@ -593,6 +598,17 @@
 
   drawStages();
   drawStage();
+
+  // From the Cube page's "Start Learn CFOP": open the path and go to it.
+  try {
+    if (new URLSearchParams(window.location.search).get("start")) {
+      const box = document.getElementById("path-box");
+      if (box) {
+        box.open = true;
+        window.setTimeout(function () { box.scrollIntoView({ block: "start" }); }, 50);
+      }
+    }
+  } catch (err) { /* fine */ }
 
   window.CFOPApp = {
     state: state, STAGES: STAGES, C: C, D: D,

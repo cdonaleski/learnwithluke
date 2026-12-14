@@ -262,7 +262,15 @@
   };
 
   const state = {
-    stage: "pll", caseId: "any", moves: [], at: 0, target: null, busy: false,
+    // A link can pick the step: index.html?stage=oll
+    stage: (function () {
+      try {
+        const asked = new URLSearchParams(window.location.search).get("stage");
+        if (STAGES[asked]) return asked;
+      } catch (err) { /* fine */ }
+      return "pll";
+    })(),
+    caseId: "any", moves: [], at: 0, target: null, busy: false,
     phase: "ready", timer: null, startedAt: 0, lastMs: null,
   };
 

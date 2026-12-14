@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The Cube — solve one, learn the speedcubing method, and join the club. On Learn With Luke">
+  <meta name="description" content="The Cube: never solved one, or going for speed? Find where you are and do the next thing. Cube Helper, Learn CFOP, Algorithm Sets, CFOP Practice and more. On Learn With Luke">
   <title>The Cube · Learn With Luke</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +11,61 @@
   <link rel="stylesheet" href="../css/styles.css">
   <style>
     .cube-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.2rem 0 0; }
+    .cube-new { margin: 0.8rem 0 0; text-align: center; font-weight: 600; }
+    .cube-new a { color: var(--color-purple); }
+
+    /* The ladder: four steps, each saying who it is for, what to do, and when to move on. */
+    .ladder { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: grid; gap: 0.9rem; counter-reset: rung; }
+    .rung {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      gap: 0.4rem 1rem;
+      padding: 1.1rem 1.3rem 1.2rem;
+      border: 3px solid transparent;
+      border-radius: var(--radius);
+      background: var(--color-bg-alt);
+      box-shadow: var(--shadow-soft);
+    }
+    .rung.is-here { border-color: var(--color-purple); }
+    .rung-num {
+      grid-row: 1 / span 4;
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #7c3aed;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rung.is-here .rung-num { background: var(--color-purple); color: #fff; }
+    .rung h3 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; }
+    .rung-do, .rung-next { margin: 0; line-height: 1.5; }
+    .rung-do b, .rung-next b { font-family: var(--font-display); font-weight: 600; }
+    .rung-next { font-size: 0.92rem; color: var(--color-text-muted); }
+    .rung-go { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+    .rung-here {
+      position: absolute;
+      top: -0.8rem;
+      right: 1rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      background: var(--color-purple);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .rung-here[hidden] { display: none; }
+    .rung-progress { font-weight: 600; color: var(--color-text); }
+    @media (max-width: 560px) {
+      .rung { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
+      .rung-num { grid-row: auto; width: 2.4rem; height: 2.4rem; font-size: 1.15rem; }
+    }
   </style>
 </head>
 <body>
@@ -23,57 +78,72 @@
       <span class="hero-badge">🧊 Twisty puzzles</span>
       <h1 id="page-title">The Cube</h1>
       <p class="hero-subtitle">
-        Get one solved, then learn to do it yourself — and eventually, fast.
+        Never solved one? Going for speed? Find where you are below and do the next thing.
       </p>
-      <!-- The thing you come back to every day, one tap from the top. -->
+      <!-- What you come back to every day, one tap from the top. -->
       <p class="cube-quick">
         <a class="btn btn-primary" href="practice/index.html">🎯 CFOP Practice</a>
-        <a class="btn btn-secondary" href="learn/index.html">🧠 Learn CFOP</a>
-        <a class="btn btn-secondary" href="patterns/index.html">🌀 Patterns</a>
+        <a class="btn btn-secondary" href="algs/index.html">🗂️ Algorithm Sets</a>
       </p>
+      <p class="cube-new"><a href="#where">New to the cube? Start here ↓</a></p>
     </section>
 
-    <section aria-labelledby="cube-list-title">
+    <section id="where" aria-labelledby="where-title">
       <div class="section-intro">
-        <h2 id="cube-list-title">Where to Start</h2>
-        <p>New to it? Take these in order.</p>
+        <h2 id="where-title">Where Are You Now?</h2>
+        <p>Pick the one that sounds like you. Each step says exactly what to do, and when you are ready for the next.</p>
       </div>
 
-      <div class="cards-grid">
-        <a href="helper/index.html" class="card card--puzzles">
-          <span class="card-icon" aria-hidden="true">🎲</span>
-          <h3 class="card-title">Cube Helper</h3>
-          <p class="card-text">Copy your muddled cube onto the screen and it works out how to solve it — the beginner way, the speedcuber way, or the shortest way there is.</p>
-          <span class="card-tag">Solve mine</span>
-        </a>
+      <ol class="ladder">
+        <li class="rung" id="rung-1">
+          <span class="rung-num" aria-hidden="true">1</span>
+          <h3>I have never solved a cube</h3>
+          <p class="rung-do"><b>Do this:</b> open Cube Helper. Copy your mixed-up cube onto the screen (or scan it with the camera), keep <b>Beginner</b> picked, and follow the steps one move at a time.</p>
+          <p class="rung-next"><b>Ready for step 2 when</b> you can solve it the beginner way without the screen.</p>
+          <div class="rung-go">
+            <a class="btn btn-primary" href="helper/index.html">🎲 Open Cube Helper</a>
+          </div>
+        </li>
 
-        <a href="learn/index.html" class="card card--puzzles">
-          <span class="card-icon" aria-hidden="true">🧠</span>
-          <h3 class="card-title">Learn CFOP</h3>
-          <p class="card-text">The method speedcubers actually use. All 119 cases drawn, every algorithm steppable a move at a time on a cube that turns.</p>
-          <span class="card-tag">Learn it</span>
-        </a>
+        <li class="rung" id="rung-2">
+          <span class="rung-num" aria-hidden="true">2</span>
+          <h3>I can solve it, the beginner way</h3>
+          <p class="rung-do"><b>Do this:</b> open Learn CFOP and follow <b>Start here</b>. It teaches the four steps speedcubers use, in order, a few cases at a time, and tries the first one with you in thirty seconds.</p>
+          <p class="rung-next"><b>Ready for step 3 when</b> you finish the path's first steps and start marking cases as learned.</p>
+          <div class="rung-go">
+            <a class="btn btn-primary" href="learn/index.html?start=1">🧠 Start Learn CFOP</a>
+          </div>
+        </li>
 
-        <a href="practice/index.html" class="card card--puzzles">
-          <span class="card-icon" aria-hidden="true">🎯</span>
-          <h3 class="card-title">CFOP Practice</h3>
-          <p class="card-text">A scramble that takes your cube straight to the step you want — F2L, OLL or PLL, any case or one you pick. Follow it a turn at a time, then solve it against the clock.</p>
-          <span class="card-tag">Practice it</span>
-        </a>
+        <li class="rung" id="rung-3">
+          <span class="rung-here" id="here-3" hidden>You are here</span>
+          <span class="rung-num" aria-hidden="true">3</span>
+          <h3>I am learning the CFOP cases</h3>
+          <p class="rung-do"><b>Do this every day:</b> learn two or three new cases from Algorithm Sets and mark them as learned. Then drill them in CFOP Practice, which scrambles your cube straight to a case and times you.</p>
+          <p class="rung-next"><b>Ready for step 4 when</b> all 119 are learned: 41 F2L, 57 OLL and 21 PLL. <span class="rung-progress" id="cfop-progress"></span></p>
+          <div class="rung-go">
+            <a class="btn btn-primary" href="algs/index.html">🗂️ Algorithm Sets</a>
+            <a class="btn btn-secondary" href="practice/index.html">🎯 CFOP Practice</a>
+          </div>
+        </li>
 
-        <a href="club/index.html" class="card card--puzzles" rel="nofollow">
-          <span class="card-icon" aria-hidden="true">⏱️</span>
-          <h3 class="card-title">Speedcube Club</h3>
-          <p class="card-text">Not started yet — but this is where it will be when it does.</p>
-          <span class="card-tag">Have a look</span>
-        </a>
-      </div>
+        <li class="rung" id="rung-4">
+          <span class="rung-here" id="here-4" hidden>You are here</span>
+          <span class="rung-num" aria-hidden="true">4</span>
+          <h3>I know all of CFOP</h3>
+          <p class="rung-do"><b>Do this:</b> Advanced CFOP. Winter Variation, COLL, VLS, BLE and CLS look at the last pair and the top together, so two looks become one. Start with the cases that come up most in your own solves.</p>
+          <p class="rung-next"><b>Keep going with</b> CFOP Practice on the whole solve, and watch your average come down.</p>
+          <div class="rung-go">
+            <a class="btn btn-primary" href="advanced/index.html">⚡ Advanced CFOP</a>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section aria-labelledby="cube-fun-title">
       <div class="section-intro">
-        <h2 id="cube-fun-title">Just for Fun</h2>
-        <p>Pictures you can make on a solved cube.</p>
+        <h2 id="cube-fun-title">Any Time</h2>
+        <p>Not part of the ladder. Just fun, or handy.</p>
       </div>
 
       <div class="cards-grid">
@@ -83,21 +153,19 @@
           <p class="card-text">Checkerboard, Six Spot, Cube in a Cube, Superflip and 34 more. Pick one and make it a turn at a time, then undo it the same way.</p>
           <span class="card-tag">Make one</span>
         </a>
-      </div>
-    </section>
 
-    <section aria-labelledby="cube-advanced-title">
-      <div class="section-intro">
-        <h2 id="cube-advanced-title">Once You Know CFOP</h2>
-        <p>All 119 cases learnt? These shave a separate look off the end of the solve.</p>
-      </div>
+        <a href="helper/index.html" class="card card--puzzles">
+          <span class="card-icon" aria-hidden="true">🎲</span>
+          <h3 class="card-title">Stuck on a Real Cube?</h3>
+          <p class="card-text">Copy it into Cube Helper and it works out a solve: the beginner way, the CFOP way, or the shortest way there is.</p>
+          <span class="card-tag">Solve mine</span>
+        </a>
 
-      <div class="cards-grid">
-        <a href="advanced/index.html" class="card card--puzzles">
-          <span class="card-icon" aria-hidden="true">⚡</span>
-          <h3 class="card-title">Advanced CFOP</h3>
-          <p class="card-text">Winter Variation, COLL, VLS, BLE and CLS — 166 cases that read the last slot and the top together, so some of what used to be two looks becomes one.</p>
-          <span class="card-tag">Go further</span>
+        <a href="club/index.html" class="card card--puzzles" rel="nofollow">
+          <span class="card-icon" aria-hidden="true">⏱️</span>
+          <h3 class="card-title">Speedcube Club</h3>
+          <p class="card-text">Not started yet, but this is where it will be when it does.</p>
+          <span class="card-tag">Have a look</span>
         </a>
       </div>
     </section>
@@ -105,5 +173,22 @@
 
   <div id="site-footer"></div>
   <script src="../js/nav.js"></script>
+  <script>
+    // "You are here", from the cases marked as learned on this device. The two
+    // early steps cannot be told apart from here, so only 3 and 4 are marked.
+    (function () {
+      var TOTAL = 119;
+      var marks = {};
+      try { marks = JSON.parse(window.localStorage.getItem("cfop-learnt")) || {}; } catch (err) { return; }
+      var done = 0;
+      ["f2l", "oll", "pll"].forEach(function (k) { done += Object.keys(marks[k] || {}).length; });
+      done = Math.min(done, TOTAL);
+      if (!done) return;
+      var step = done >= TOTAL ? 4 : 3;
+      document.getElementById("rung-" + step).classList.add("is-here");
+      document.getElementById("here-" + step).hidden = false;
+      document.getElementById("cfop-progress").textContent = "You have " + done + " of " + TOTAL + ".";
+    })();
+  </script>
 </body>
 </html>
