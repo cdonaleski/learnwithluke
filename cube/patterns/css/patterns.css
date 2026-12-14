@@ -1,0 +1,80 @@
+/* Cube Patterns -- builds on CFOP Practice's styles (practice.css). */
+
+.pt-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; padding: 0.9rem 1.1rem; }
+.pt-made { margin: 0; font-weight: 600; color: var(--color-text-muted); }
+
+.pt-player { margin-bottom: 1rem; scroll-margin-top: 1rem; }
+.pt-player[hidden] { display: none; }
+
+.pt-head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+.pt-head h2 { margin: 0; flex: 1; }
+.pt-pic { width: 3.4rem; flex: none; }
+.pt-pic svg { display: block; width: 100%; height: auto; }
+.pt-x {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid #e8e2d8;
+  border-radius: 999px;
+  background: var(--color-bg);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.pt-x:hover, .pt-x:focus-visible { border-color: var(--color-purple); outline: none; }
+
+#pt-done h2 { font-family: var(--font-display); font-size: 1.4rem; margin: 0 0 0.4rem; }
+#pt-done-undo strong { overflow-wrap: anywhere; }
+#pt-made-btn.is-on { background: #1f9d6b; border-color: #1f9d6b; }
+
+.pt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.8rem;
+}
+.pt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.8rem 0.7rem 0.75rem;
+  border: 2px solid #e8e2d8;
+  border-radius: var(--radius-md, 14px);
+  background: var(--color-bg-alt, #fff);
+  font: inherit;
+  color: var(--color-text);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.pt-card:hover, .pt-card:focus-visible { border-color: var(--color-purple); transform: translateY(-2px); outline: none; }
+.pt-card.is-open { border-color: var(--color-purple); box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18); }
+.pt-card.is-made { background: #f1fbf6; }
+.pt-card .pt-iso { width: 6.6rem; height: auto; margin-bottom: 0.3rem; }
+.pt-iso polygon { stroke: #1c1a17; stroke-width: 1.6; stroke-linejoin: round; }
+.pt-card-name { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; line-height: 1.2; }
+.pt-card-meta { font-size: 0.8rem; color: var(--color-text-muted); }
+.pt-card-moves { margin-top: 0.25rem; font-size: 0.78rem; line-height: 1.35; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.pt-badge {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: #1f9d6b;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.5rem;
+}
+.pt-empty { grid-column: 1 / -1; color: var(--color-text-muted); }
+
+@media (max-width: 760px) {
+  /* Back and Next side by side, so the cube stays in sight below. */
+  #pt-moving .game-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #pt-moving .game-actions .btn { width: 100%; margin: 0; }
+  #pt-play { grid-column: 1 / -1; }
+  .pt-grid { grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0.6rem; }
+  .pt-card .pt-iso { width: 5.4rem; }
+}

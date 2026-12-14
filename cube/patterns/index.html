@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cube Patterns: 38 pictures to make on a solved Rubik's cube (checkerboard, six spot, cube in a cube, superflip and more), shown one turn at a time on a cube that turns. On Learn With Luke">
+  <title>Cube Patterns · Learn With Luke</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/game.css">
+  <link rel="stylesheet" href="../practice/css/practice.css">
+  <link rel="stylesheet" href="css/patterns.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" class="game-page cp-page pt-page">
+    <header class="tool-bar">
+      <a href="../index.html" class="tool-bar-back" title="All of The Cube"><span aria-hidden="true">←</span><span class="tool-bar-back-label">Cube</span></a>
+      <h1 class="tool-bar-title">🌀 Cube Patterns</h1>
+      <details class="tool-more">
+        <summary>How it works</summary>
+        <div class="tool-more-body">
+          <p>Start with a <strong>solved</strong> cube. Pick a pattern, then do its turns one at a time and a picture appears on every side.</p>
+          <p>Each picture here is made by doing the pattern's turns on the cube model, so the picture always matches the turns. Drag the big cube to see the back.</p>
+          <p>When you are done, <strong>Undo it</strong> walks you back to solved, ready for the next one.</p>
+        </div>
+      </details>
+    </header>
+
+    <section class="game-panel pt-top" aria-label="Which patterns to show">
+      <div class="chips" id="pt-filters" role="group" aria-label="Which patterns"></div>
+      <p class="pt-made" id="pt-made" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- The player: hidden until a pattern is picked. -->
+    <div class="cp-bench pt-player" id="pt-player" hidden>
+      <section class="game-panel cp-cube" aria-label="The cube">
+        <div class="cp-3d" id="pt-3d" aria-label="The cube, turning as the pattern is made"></div>
+        <p class="cp-hold">Yellow on top · green facing you · drag to turn it around</p>
+        <button type="button" class="cp-link" id="pt-net-toggle" aria-expanded="false" aria-controls="pt-net">Show all six sides</button>
+        <div class="cp-net" id="pt-net" hidden></div>
+      </section>
+
+      <section class="game-panel cp-walk" aria-live="polite">
+        <div class="pt-head">
+          <div class="pt-pic" id="pt-pic"></div>
+          <h2 id="pt-name"></h2>
+          <button type="button" class="pt-x" id="pt-close" aria-label="Close this pattern">✕</button>
+        </div>
+
+        <div id="pt-ready">
+          <ol class="cp-steps">
+            <li>Hold your cube with <strong>yellow on top</strong> and <strong>green facing you</strong>.</li>
+            <li>Do each turn as it shows, then press <strong>Next</strong> (or the space bar).</li>
+          </ol>
+          <p class="cp-lead" id="pt-lead"></p>
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary" id="pt-start">Start ▶</button>
+          </div>
+        </div>
+
+        <div id="pt-moving" hidden>
+          <p class="cp-count" id="pt-count"></p>
+          <p class="cp-move" id="pt-move"></p>
+          <p class="cp-say" id="pt-say"></p>
+          <div class="game-actions">
+            <button type="button" class="btn btn-secondary" id="pt-back">◀ Back</button>
+            <button type="button" class="btn btn-primary" id="pt-next">Next ▶</button>
+            <button type="button" class="btn btn-secondary" id="pt-play">▶ Play it all</button>
+          </div>
+          <p class="cp-keys">Space or → for the next turn · ← to go back</p>
+        </div>
+
+        <div id="pt-done" hidden>
+          <h2 id="pt-done-title"></h2>
+          <p id="pt-done-undo"></p>
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary" id="pt-made-btn" aria-pressed="false">I made it!</button>
+            <button type="button" class="btn btn-secondary" id="pt-undo">↺ Undo it step by step</button>
+            <button type="button" class="btn btn-secondary" id="pt-again">Start this one again</button>
+          </div>
+        </div>
+
+        <div class="cp-strip" id="pt-strip" aria-label="All the turns"></div>
+      </section>
+    </div>
+
+    <section class="pt-grid" id="pt-grid" aria-label="The patterns"></section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../js/nav.js"></script>
+  <script src="../../vendor/three.min.js"></script>
+  <script src="../../vendor/OrbitControls.js"></script>
+  <script src="../learn/js/cube.js"></script>
+  <script src="../learn/js/diagram.js"></script>
+  <script src="../learn/js/cfop3d.js"></script>
+  <script src="js/patterns-data.js"></script>
+  <script src="js/patterns.js"></script>
+</body>
+</html>
