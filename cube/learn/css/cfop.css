@@ -339,3 +339,118 @@
 /* Before the try, the path is only a map -- quiet, until the kid has done the thing. */
 .path-waiting { font-family: var(--font-display); font-weight: 600; color: var(--color-text-muted); margin: 0 0 0.4rem; }
 .path-steps.is-waiting .path-step { opacity: 0.55; }
+
+/* ================= Layout: steps and cases first, a case opens over the page ================= */
+
+.cf-page { max-width: 1050px; }
+
+.path-box { padding: 0.8rem 1.1rem; }
+.path-box-summary {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-purple);
+  cursor: pointer;
+}
+.path-box[open] .path-box-summary { margin-bottom: 0.8rem; }
+
+.cf-bar { padding: 0.9rem 1.1rem; }
+.cf-bar .chips--stages { justify-content: flex-start; }
+.cf-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-top: 0.7rem; }
+.cf-bar-row .search { flex: 1 1 14rem; margin: 0; }
+.cf-bar-row .progress { margin: 0; }
+.cf-bar .stage-blurb { margin: 0.6rem 0 0; text-align: left; }
+
+.case-group {
+  grid-column: 1 / -1;
+  margin: 0.6rem 0 0.1rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+.case-group:first-child { margin-top: 0; }
+.case-ways { font-size: 0.7rem; font-weight: 700; color: var(--color-purple); }
+
+.cf-more > summary { cursor: pointer; list-style-position: outside; }
+.cf-more > summary h2 { display: inline; margin: 0; }
+.cf-more[open] > summary { margin-bottom: 0.8rem; }
+
+/* the sheet */
+body.cf-sheet-open { overflow: hidden; }
+.cf-sheet { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.cf-sheet[hidden] { display: none; }
+.cf-sheet-back { position: absolute; inset: 0; background: rgba(28, 26, 23, 0.55); }
+.cf-sheet-card {
+  position: relative;
+  width: min(62rem, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1rem 1.2rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt, #fff);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+.cf-sheet-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+.cf-sheet-title { flex: 1; min-width: 0; text-align: center; }
+.cf-sheet-title .case-name { margin: 0; }
+.cf-sheet-title .case-note { margin: 0.15rem 0 0; }
+.cf-round {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid #e8e2d8;
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.cf-round:hover, .cf-round:focus-visible { border-color: var(--color-purple); outline: none; }
+.cf-round[hidden] { display: none; }
+.cf-x { margin-left: 0.4rem; }
+
+.cf-sheet-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: start; }
+.cf-sheet-cube { text-align: center; }
+.cf-sheet-cube .player-3d { width: 100%; }
+.cf-sheet-cube .player-3d canvas { max-width: 100%; }
+.cf-link {
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--color-purple);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cf-sheet-cube .player-board { margin-top: 0.5rem; }
+.cf-sheet-cube .player-board[hidden] { display: none; }
+
+.cf-ways { margin-bottom: 0.4rem; }
+.cf-ways[hidden] { display: none; }
+.cf-ways-label { margin: 0 0 0.35rem; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--color-text-muted); }
+.cf-sheet-side .alg { justify-content: flex-start; margin-top: 0.5rem; }
+.cf-sheet-side .alg .move { font-size: 1.15rem; }
+.cf-where { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--color-text-muted); }
+.cf-sheet-side .game-actions { justify-content: flex-start; }
+.cf-marks { margin-top: 0.2rem; }
+#btn-my-way.is-on { background: #fff6d6; border-color: #e0a800; color: #7a5a00; }
+.cf-sheet-side .setup { text-align: left; }
+
+@media (max-width: 760px) {
+  .cf-sheet { padding: 0; align-items: stretch; }
+  .cf-sheet-card { width: 100%; max-height: none; height: 100%; border-radius: 0; padding: 0.7rem 0.8rem 1.2rem; }
+  .cf-sheet-body { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .cf-sheet-cube .player-3d { max-width: 15rem; margin: 0 auto; }
+  .cf-sheet-head .case-name { font-size: 1.1rem; }
+  .cf-steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem; }
+  .cf-steps .btn { width: 100%; margin: 0; padding-left: 0.3rem; padding-right: 0.3rem; }
+}
+.cf-sheet-title .case-note { margin-left: auto; margin-right: auto; text-align: center; }
+.chip-short { display: none; }
+@media (max-width: 760px) {
+  .cf-bar .chip-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cf-bar .chip-short { display: inline; }
+  .cf-bar .stage-blurb { font-size: 0.95rem; }
+}

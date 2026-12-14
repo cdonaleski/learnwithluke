@@ -17,11 +17,14 @@
   const D = window.CubeDiagram;
 
   const LEARNT_KEY = "cfop-learnt";
+  const MY_WAY_KEY = "cfop-my-way";     // {stage: {caseId: the algorithm chosen}}
+  const STAGE_KEY = "cfop-stage";       // the step you were last looking at
+  const ALTS = window.CFOP_ALTS || {};
 
   const STAGES = {
     cross: {
       label: "1 · Cross", short: "Cross",
-      blurb: "Four edges round one centre, matched to the sides. No algorithms — " +
+      blurb: "Four edges around one center, matched to the sides. No algorithms — " +
              "this one is worked out by looking.",
       cases: null,
     },
@@ -33,7 +36,7 @@
     },
     oll: {
       label: "3 · Orient the last layer", short: "OLL",
-      blurb: "Make the whole top face one colour, never mind which piece is where. " +
+      blurb: "Make the whole top face one color, never mind which piece is where. " +
              "Fifty-seven cases — and it really is fifty-seven, no more.",
       cases: function () { return window.OLL; }, rows: 1, mode: "orient",
     },
@@ -50,7 +53,7 @@
       "cube over. Building it on the bottom from the start saves that, and you can see the " +
       "first two layers coming while you do it." },
     { title: "Match the sides, not just the top", text: "An edge is only right when its other " +
-      "colour matches the middle of the face it is on. A cross that looks finished from above " +
+      "color matches the middle of the face it is on. A cross that looks finished from above " +
       "but has its sides all over the place is not a cross." },
     { title: "Look for the easy ones first", text: "Some edges drop straight in with one turn. " +
       "Do those, and the awkward ones will have moved while you were not looking." },
@@ -82,10 +85,27 @@
     close: document.getElementById("btn-close"),
     progress: document.getElementById("progress"),
     search: document.getElementById("search"),
+    prevCase: document.getElementById("btn-prev-case"),
+    nextCase: document.getElementById("btn-next-case"),
+    ways: document.getElementById("ways"),
+    waysChips: document.getElementById("ways-chips"),
+    myWay: document.getElementById("btn-my-way"),
+    net: document.getElementById("btn-net"),
+    sheetBack: document.getElementById("sheet-back"),
   };
 
+  function savedStage() {
+    try {
+      const s = window.localStorage.getItem(STAGE_KEY);
+      return STAGES[s] ? s : "f2l";
+    } catch (err) { return "f2l"; }
+  }
+
   const state = {
-    stage: "cross",
+    stage: savedStage(),
+    list: [],          // the cases on the wall right now, for Previous / Next
+    ways: [],          // the algorithms for the open case: the main one, then the others
+    way: 0,
     view3d: null,
     animating: false,
     open: null,        // the case being stepped through
@@ -123,6 +143,23 @@
     try { window.localStorage.setItem(LEARNT_KEY, JSON.stringify(all)); } catch (err) { /* fine */ }
   }
 
+  /** Every way to do a case: the one in the case list first, then the others. */
+  function waysFor(stage, item) {
+    return [item.alg].concat((ALTS[stage] || {})[caseId(item)] || []);
+  }
+
+  function myWays() {
+    try { return JSON.parse(window.localStorage.getItem(MY_WAY_KEY)) || {}; }
+    catch (err) { return {}; }
+  }
+
+  function setMyWay(stage, id, alg) {
+    const all = myWays();
+    all[stage] = all[stage] || {};
+    if (alg) all[stage][id] = alg; else delete all[stage][id];
+    try { window.localStorage.setItem(MY_WAY_KEY, JSON.stringify(all)); } catch (err) { /* fine */ }
+  }
+
   /* ---------------- Drawing ---------------- */
 
   function drawStages() {
@@ -131,10 +168,14 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "chip" + (state.stage === id ? " is-on" : "");
-      button.textContent = STAGES[id].label;
+      // The long name on a wide screen, the short one on a phone.
+      button.innerHTML = '<span class="chip-long">' + STAGES[id].label + "</span>" +
+        '<span class="chip-short" aria-hidden="true">' + STAGES[id].label.split(" · ")[0] + " · " +
+        STAGES[id].short + "</span>";
       button.setAttribute("aria-pressed", String(state.stage === id));
       button.addEventListener("click", function () {
         state.stage = id;
+        try { window.localStorage.setItem(STAGE_KEY, id); } catch (err) { /* fine */ }
         state.only = null;     // picking a stage yourself means the whole wall
         closeCase();
         drawStages();
@@ -168,15 +209,29 @@
     }
 
     const done = learnt()[state.stage] || {};
+    const mine = myWays()[state.stage] || {};
     const hunt = (el.search && el.search.value || "").trim().toLowerCase();
+    state.list = [];
+    let lastGroup = null;
     const only = state.only && state.only.stage === state.stage ? state.only : null;
     drawOnlyBanner(only, stage);
     stage.cases().forEach(function (item) {
       const id = caseId(item);
       const label = (item.n ? item.n + ". " : "") + (item.name || item.id);
       if (only && only.ids.indexOf(id) === -1) return;
+      const ways = waysFor(state.stage, item);
       if (hunt && label.toLowerCase().indexOf(hunt) === -1 &&
-          item.alg.toLowerCase().indexOf(hunt) === -1) return;
+          !ways.some(function (w) { return w.toLowerCase().indexOf(hunt) !== -1; })) return;
+      state.list.push(item);
+
+      // A heading wherever the group changes, so the wall reads in sections.
+      if (item.group && item.group !== lastGroup) {
+        const head = document.createElement("h3");
+        head.className = "case-group";
+        head.textContent = item.group;
+        el.cases.appendChild(head);
+      }
+      lastGroup = item.group || null;
 
       const card = document.createElement("button");
       card.type = "button";
@@ -184,7 +239,10 @@
       card.innerHTML = D.draw(caseState(item), {
         mode: stage.mode, rows: stage.rows, size: 16,
         label: label + ". Set up with " + C.setupFor(item.alg),
-      }) + '<span class="case-label">' + label + "</span>";
+      }) + '<span class="case-label">' + label + "</span>" +
+        (ways.length > 1
+          ? '<span class="case-ways">' + (mine[id] ? "★ " : "") + ways.length + " ways</span>"
+          : "");
       card.addEventListener("click", function () { openCase(item); });
       el.cases.appendChild(card);
     });
@@ -241,7 +299,7 @@
     const all = stage.cases();
     const done = learnt()[state.stage] || {};
     const count = all.filter(function (item) { return done[caseId(item)]; }).length;
-    el.progress.textContent = count + " of " + all.length + " marked as learnt";
+    el.progress.textContent = count + " of " + all.length + " marked as learned";
   }
 
   /* ---------------- Stepping through ---------------- */
@@ -259,7 +317,13 @@
     state.from = opts.from;
     state.moves = C.parse(opts.alg).moves || [];
     state.at = 0;
+    const wasHidden = el.player.hidden;
     el.player.hidden = false;
+    document.body.classList.add("cf-sheet-open");
+    if (el.ways) el.ways.hidden = !opts.item || state.ways.length < 2;
+    if (el.myWay) el.myWay.hidden = !opts.item || state.ways.length < 2;
+    if (el.prevCase) el.prevCase.hidden = !opts.item;
+    if (el.nextCase) el.nextCase.hidden = !opts.item;
     el.caseName.textContent = opts.name || "";
     el.algText.textContent = C.tidy(opts.alg);
     el.setup.textContent = opts.setup || "";
@@ -275,27 +339,70 @@
       const done = learnt()[state.stage] || {};
       setLearntButton(Boolean(done[caseId(opts.item)]));
     }
+    if (state.view3d && wasHidden) state.view3d.resize();
     drawPlayer();
-    // Bringing it into view is a nicety, not the point; never let it stop the
-    // case from opening.
-    try { el.player.scrollIntoView({ block: opts.block || "nearest" }); } catch (err) { /* fine */ }
+    if (wasHidden && el.close) { try { el.close.focus({ preventScroll: true }); } catch (err) { /* fine */ } }
   }
 
-  function openCase(item) {
+  /** Opens a case, on the way you starred for it if you have one. */
+  function openCase(item, way) {
+    state.ways = waysFor(state.stage, item);
+    const mine = (myWays()[state.stage] || {})[caseId(item)];
+    state.way = typeof way === "number" ? way : Math.max(0, state.ways.indexOf(mine));
     openSequence({
       item: item,
       from: caseState(item),
-      alg: item.alg,
+      alg: state.ways[state.way],
       name: (item.n ? item.n + ". " : "") + (item.name || item.id),
       setup: C.setupFor(item.alg),
       note: item.note || (item.group ? item.group : ""),
     });
+    drawWays();
+  }
+
+  function drawWays() {
+    if (!el.waysChips || !state.open) return;
+    const mine = (myWays()[state.stage] || {})[caseId(state.open)];
+    el.waysChips.innerHTML = "";
+    state.ways.forEach(function (alg, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (i === state.way ? " is-on" : "");
+      b.textContent = (alg === mine ? "★ " : "") + "Way " + (i + 1);
+      b.title = C.tidy(alg);
+      b.setAttribute("aria-pressed", String(i === state.way));
+      b.addEventListener("click", function () { openCase(state.open, i); });
+      el.waysChips.appendChild(b);
+    });
+    if (el.myWay) {
+      const yes = state.ways[state.way] === mine;
+      el.myWay.textContent = yes ? "★ My way" : "☆ Make this my way";
+      el.myWay.classList.toggle("is-on", yes);
+      el.myWay.setAttribute("aria-pressed", String(yes));
+    }
+  }
+
+  /** The case before or after this one on the wall, as it is filtered now. */
+  function stepCase(by) {
+    if (!state.open || !state.list.length) return;
+    const at = state.list.indexOf(state.open);
+    const next = state.list[(at + by + state.list.length) % state.list.length];
+    if (next) openCase(next);
   }
 
   function closeCase() {
     stopPlaying();
+    const was = state.open;
     state.open = null;
+    if (el.player.hidden) return;
     el.player.hidden = true;
+    document.body.classList.remove("cf-sheet-open");
+    // Back to the card you came from, so the place on the wall is never lost.
+    if (was) {
+      const i = state.list.indexOf(was);
+      const card = i === -1 ? null : el.cases.querySelectorAll(".case")[i];
+      if (card) { try { card.focus({ preventScroll: true }); } catch (err) { /* fine */ } }
+    }
   }
 
   /* ---------------- The turning cube ---------------- */
@@ -376,7 +483,7 @@
 
   function drawPlayer() {
     const stage = STAGES[state.stage];
-    el.board.innerHTML = D.draw(nowState(), {
+    if (!el.board.hidden) el.board.innerHTML = D.draw(nowState(), {
       mode: "colour", net: true, size: 30,
       label: "The whole cube unfolded, after " + state.at + " of " + state.moves.length + " moves",
     });
@@ -435,7 +542,7 @@
 
   function setLearntButton(yes) {
     if (!el.learnt) return;
-    el.learnt.textContent = yes ? "✓ Learnt" : "Mark as learnt";
+    el.learnt.textContent = yes ? "✓ Learned" : "Mark as learned";
     el.learnt.classList.toggle("is-on", yes);
     el.learnt.setAttribute("aria-pressed", String(yes));
   }
@@ -455,6 +562,24 @@
     drawStage();
   });
   if (el.search) el.search.addEventListener("input", drawStage);
+  if (el.prevCase) el.prevCase.addEventListener("click", function () { stepCase(-1); });
+  if (el.nextCase) el.nextCase.addEventListener("click", function () { stepCase(1); });
+  if (el.sheetBack) el.sheetBack.addEventListener("click", closeCase);
+  if (el.myWay) el.myWay.addEventListener("click", function () {
+    if (!state.open) return;
+    const id = caseId(state.open);
+    const now = state.ways[state.way];
+    const mine = (myWays()[state.stage] || {})[id];
+    setMyWay(state.stage, id, mine === now ? null : now);
+    drawWays();
+    drawStage();
+  });
+  if (el.net) el.net.addEventListener("click", function () {
+    el.board.hidden = !el.board.hidden;
+    el.net.setAttribute("aria-expanded", String(!el.board.hidden));
+    el.net.textContent = el.board.hidden ? "Show all six sides" : "Hide the six sides";
+    drawPlayer();
+  });
 
   window.addEventListener("keydown", function (event) {
     if (event.target && event.target.tagName === "INPUT") return;
@@ -462,6 +587,8 @@
     if (event.key === "ArrowRight") { stopPlaying(); stepAnimated(1); event.preventDefault(); }
     if (event.key === "ArrowLeft") { stopPlaying(); stepAnimated(-1); event.preventDefault(); }
     if (event.key === "Escape") { closeCase(); event.preventDefault(); }
+    if (event.key === "PageDown" || event.key === "]") { stepCase(1); event.preventDefault(); }
+    if (event.key === "PageUp" || event.key === "[") { stepCase(-1); event.preventDefault(); }
   });
 
   drawStages();
@@ -474,6 +601,7 @@
     stepAnimated: stepAnimated, swingMs: swingMs,
     caseId: caseId, learnt: learnt, markLearnt: markLearnt,
     showOnly: showOnly, clearOnly: clearOnly, openSequence: openSequence,
+    waysFor: waysFor, myWays: myWays, stepCase: stepCase,
     onChange: function (fn) { listeners.push(fn); },
   };
 })();

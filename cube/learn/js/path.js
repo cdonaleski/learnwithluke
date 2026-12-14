@@ -39,11 +39,11 @@
   const STEPS = [
     {
       id: "cross", stage: "cross", title: "The cross",
-      why: "Four edges, one colour, on the bottom, with their side colours " +
+      why: "Four edges, one color, on the bottom, with their side colors " +
            "matching the middles. Everything else is built on top of this, so " +
            "get it smooth before anything.",
       how: "No algorithms — this one you work out by looking. Read the five " +
-           "tips, then practise until you can do it without stopping to think. " +
+           "tips, then practice until you can do it without stopping to think. " +
            "Tick the box when you can.",
       self: "I can make the cross on the bottom without help",
     },
@@ -55,7 +55,7 @@
            "three or four moves and it is in. You did the first one in the try.",
       how: "Click a picture. Do the set-up moves on your cube so it matches. " +
            "Press Play, and do the same moves. Watch it solve. Again, until " +
-           "you can do it without the screen — then press Mark as learnt.",
+           "you can do it without the screen — then press Mark as learned.",
     },
     {
       id: "f2l-top", stage: "f2l", ids: range(5, 16), title: "The rest with both pieces on top",
@@ -74,7 +74,7 @@
     {
       id: "oll-sune", stage: "oll", ids: [27, 26], title: "Sune and Anti-sune",
       why: "Now the top. Two algorithms that between them turn up in a huge " +
-           "share of solves, and nearly every fast solver learnt these two first.",
+           "share of solves, and nearly every fast solver learned these two first.",
       how: "Seven moves each, and one is the other backwards.",
     },
     {
@@ -224,7 +224,7 @@
     const s1 = el("li");
     s1.appendChild(el("strong", null, "Hold a solved cube "));
     s1.appendChild(el("span", null,
-      "white on the bottom, green facing you. (Different colours on yours? " +
+      "white on the bottom, green facing you. (Different colors on yours? " +
       "Fine — it is the positions that matter.) "));
     const cant = el("a", "lesson-link", "Can't solve one yet? Start with the beginner way.");
     cant.href = "../helper/index.html";
@@ -277,7 +277,7 @@
 
     box.appendChild(el("p", "lesson-notation",
       "F is the face towards you, U is the top, R is the right. A plain letter " +
-      "is a quarter turn clockwise; a dash — say it “prime” — is anticlockwise."));
+      "is a quarter turn clockwise; a dash — say it “prime” — is counterclockwise."));
 
     const point = el("div", "lesson-point");
     point.appendChild(el("h4", null, "That is the whole trick"));
@@ -321,7 +321,7 @@
       const titles = el("div", "path-titles");
       titles.appendChild(el("span", "path-title", step.title));
       if (!step.self) {
-        titles.appendChild(el("span", "path-count", p.done + " of " + p.total + " learnt"));
+        titles.appendChild(el("span", "path-count", p.done + " of " + p.total + " learned"));
       }
       head.appendChild(titles);
       item.appendChild(head);

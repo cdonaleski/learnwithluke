@@ -16,67 +16,40 @@
   <a href="#main-content" class="skip-link">Skip to content</a>
   <div id="site-header"></div>
 
-  <main id="main-content" class="game-page">
-    <a href="../helper/index.html" class="game-back">← Back to the Cube Helper</a>
-
-    <header class="game-header">
-      <h1>🧊 Learn CFOP</h1>
-      <p class="game-instructions" role="note">
-        <strong>The way fast people solve it.</strong>
-        The beginner method does seven steps, one layer at a time, and takes
-        about a minute and a half. CFOP does four — and it is the same four
-        steps whether you take thirty seconds or set a world record. This page
-        walks you through it in order, one step at a time.
-      </p>
-      <p class="game-instructions"><a href="../practice/index.html">🎯 CFOP Practice</a> — get your cube straight to any F2L, OLL or PLL case, then solve it from there.</p>
+  <main id="main-content" class="game-page cf-page">
+    <header class="tool-bar">
+      <a href="../index.html" class="tool-bar-back" title="All of The Cube"><span aria-hidden="true">←</span><span class="tool-bar-back-label">Cube</span></a>
+      <h1 class="tool-bar-title">🧠 Learn CFOP</h1>
+      <details class="tool-more">
+        <summary>How it works</summary>
+        <div class="tool-more-body">
+          <p><strong>The way fast people solve it.</strong> The beginner method does seven steps, one layer at a time, and takes about a minute and a half. CFOP does four, and it is the same four steps whether you take thirty seconds or set a world record.</p>
+          <p>Pick a step, then tap a case. It opens on a cube that turns, one move at a time. Many cases have more than one way to do them: try each, and star the one that suits your hands.</p>
+          <p>New to CFOP? Open <strong>Start here</strong> for the path, one step at a time.</p>
+          <p><a href="../practice/index.html">🎯 CFOP Practice</a> gets your cube straight to any F2L, OLL or PLL case so you can solve it from there.</p>
+        </div>
+      </details>
     </header>
 
-    <section class="game-panel path-panel" aria-labelledby="path-title">
-      <h2 id="path-title" class="visually-hidden">Start here</h2>
-      <div id="path"></div>
-    </section>
+    <!-- The guided path, folded away once you are under way. -->
+    <details class="game-panel path-box" id="path-box">
+      <summary class="path-box-summary">🧭 Start here: the path, one step at a time</summary>
+      <section class="path-panel" aria-labelledby="path-title">
+        <h2 id="path-title" class="visually-hidden">Start here</h2>
+        <div id="path"></div>
+      </section>
+    </details>
 
-    <!-- The turning cube sits right under the lesson and the path, so "show
-         me on the cube" lands the cube where the eye already is. Hidden until
-         something is opened. -->
-    <section class="game-panel" id="player" aria-labelledby="player-title" hidden>
-      <h2 id="player-title" class="visually-hidden">Stepping through</h2>
-      <h3 class="case-name" id="case-name"></h3>
-      <p class="case-note" id="case-note"></p>
-
-      <div class="player-3d" id="player-3d" aria-label="The cube, turning as the moves play"></div>
-      <div class="player-board" id="player-board"></div>
-
-      <label class="speed-row">
-        <span>Speed</span>
-        <input type="range" id="speed" min="1" max="5" value="3" step="1"
-               aria-label="How fast the turns play, one slowest, five fastest">
-      </label>
-
-      <p class="alg" id="alg-text"></p>
-      <p class="setup">To set it up on a real cube, do: <span id="setup-text"></span></p>
-      <p class="setup">The same case with the left hand: <span id="mirror-text"></span></p>
-
-      <div class="game-actions">
-        <button type="button" class="btn btn-secondary" id="btn-back">◀ Back</button>
-        <button type="button" class="btn btn-secondary" id="btn-next">Next ▶</button>
-        <button type="button" class="btn btn-secondary" id="btn-play">▶ Play</button>
-        <button type="button" class="btn btn-secondary" id="btn-learnt">Mark as learnt</button>
-        <button type="button" class="btn btn-secondary" id="btn-close">✕ Close</button>
-      </div>
-
-      <div class="game-stats">
-        <div class="stat"><span class="stat-label">Move</span><span class="stat-value" id="player-where">—</span></div>
-      </div>
-    </section>
-
-    <section class="game-panel" aria-labelledby="stage-title">
+    <!-- The steps and the cases come first: they are what you come back for. -->
+    <section class="game-panel cf-bar" aria-labelledby="stage-title">
       <h2 id="stage-title" class="visually-hidden">The four steps</h2>
       <div class="chips chips--stages" id="stages" role="group" aria-label="The four steps"></div>
+      <div class="cf-bar-row">
+        <input type="search" id="search" class="search" placeholder="Search by name or moves…"
+               aria-label="Search the cases" hidden>
+        <p class="progress" id="progress"></p>
+      </div>
       <p class="stage-blurb" id="stage-blurb"></p>
-      <p class="progress" id="progress"></p>
-      <input type="search" id="search" class="search" placeholder="Search by name or moves…"
-             aria-label="Search the cases" hidden>
     </section>
 
     <section class="game-panel" aria-labelledby="cases-title">
@@ -86,13 +59,13 @@
       <div class="tips" id="tips"></div>
     </section>
 
-    <section class="game-panel game-help" aria-labelledby="fast-title">
-      <h2 id="fast-title">Getting fast — how people solve it in under ten seconds</h2>
+    <details class="game-panel game-help cf-more">
+      <summary><h2 id="fast-title">Getting fast: how people solve it in under ten seconds</h2></summary>
       <dl>
         <dt>There is no secret method</dt>
         <dd>The people you see solving in eight seconds are using
         <strong>exactly what is on this page</strong> — CFOP, these very cases.
-        Once you have learnt them, you know everything a world-record holder
+        Once you have learned them, you know everything a world-record holder
         knows. The difference between thirty seconds and eight is not knowledge;
         it is hands and eyes, and here is where the time actually goes.</dd>
 
@@ -120,16 +93,16 @@
         not jam.</dd>
 
         <dt>The honest ladder</dt>
-        <dd>Beginner method, about a minute and a half. CFOP learnt, about
+        <dd>Beginner method, about a minute and a half. CFOP learned, about
         thirty seconds. Look-ahead trained, under twenty. From there to ten is
         <strong>years of ordinary practice</strong> — thousands of solves, a few
         a day — not a thing anybody can teach you in a page. Every fast solver
         climbed exactly this ladder, and none of them skipped a rung.</dd>
       </dl>
-    </section>
+    </details>
 
-    <section class="game-panel game-help" aria-labelledby="help-title">
-      <h2 id="help-title">How to Use It</h2>
+    <details class="game-panel game-help cf-more">
+      <summary><h2 id="help-title">How to Use It</h2></summary>
       <dl>
         <dt>What CFOP is</dt>
         <dd><strong>C</strong>ross, <strong>F</strong>irst two layers,
@@ -141,7 +114,7 @@
         <dt>Reading the pictures</dt>
         <dd>The small case pictures look down at the top of the cube with the
         four sides folded out around it — for the orientation cases, yellow
-        means that sticker already shows the top colour and grey means it does
+        means that sticker already shows the top color and gray means it does
         not. The big flat picture next to the turning cube is the
         <strong>whole cube unfolded</strong>: top above the front, bottom below
         it, and the four sides in a row. Nothing is hidden, so you can see the
@@ -162,7 +135,7 @@
         <dd>Every case also shows its mirror — the same thing done with the left
         hand. It is worked out from the right-hand algorithm rather than kept as
         a second list, so the two can never drift apart. Fast solvers use
-        whichever hand the case favours.</dd>
+        whichever hand the case favors.</dd>
 
         <dt>Trying it on a real cube</dt>
         <dd>Every case shows the moves that <em>set it up</em> from a solved
@@ -184,7 +157,7 @@
         that are the same picture turned round — and one of those 58 is a cube
         that is already done. Hence 57.</dd>
       </dl>
-    </section>
+    </details>
 
     <section class="game-panel game-help" aria-labelledby="advanced-title">
       <h2 id="advanced-title">Once This Is Second Nature</h2>
@@ -196,6 +169,59 @@
     </section>
   </main>
 
+  <!-- A case opens over the page, so the wall of cases stays where it was. -->
+  <div class="cf-sheet" id="player" role="dialog" aria-modal="true" aria-labelledby="case-name" hidden>
+    <div class="cf-sheet-back" id="sheet-back"></div>
+    <div class="cf-sheet-card">
+      <header class="cf-sheet-head">
+        <button type="button" class="cf-round" id="btn-prev-case" aria-label="The case before">◀</button>
+        <div class="cf-sheet-title">
+          <h2 class="case-name" id="case-name"></h2>
+          <p class="case-note" id="case-note"></p>
+        </div>
+        <button type="button" class="cf-round" id="btn-next-case" aria-label="The next case">▶</button>
+        <button type="button" class="cf-round cf-x" id="btn-close" aria-label="Close">✕</button>
+      </header>
+
+      <div class="cf-sheet-body">
+        <div class="cf-sheet-cube">
+          <div class="player-3d" id="player-3d" aria-label="The cube, turning as the moves play"></div>
+          <label class="speed-row">
+            <span>Speed</span>
+            <input type="range" id="speed" min="1" max="5" value="3" step="1"
+                   aria-label="How fast the turns play, one slowest, five fastest">
+          </label>
+          <button type="button" class="cf-link" id="btn-net" aria-expanded="false" aria-controls="player-board">Show all six sides</button>
+          <div class="player-board" id="player-board" hidden></div>
+        </div>
+
+        <div class="cf-sheet-side">
+          <div class="cf-ways" id="ways" hidden>
+            <p class="cf-ways-label">Ways to do it</p>
+            <div class="chips" id="ways-chips" role="group" aria-label="Ways to do this case"></div>
+          </div>
+
+          <p class="alg" id="alg-text"></p>
+          <p class="cf-where">Move <span id="player-where">—</span></p>
+
+          <div class="game-actions cf-steps">
+            <button type="button" class="btn btn-secondary" id="btn-back">◀ Back</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Next ▶</button>
+            <button type="button" class="btn btn-secondary" id="btn-play">▶ Play</button>
+          </div>
+
+          <div class="game-actions cf-marks">
+            <button type="button" class="btn btn-secondary" id="btn-learnt">Mark as learned</button>
+            <button type="button" class="btn btn-secondary" id="btn-my-way" hidden>☆ Make this my way</button>
+          </div>
+
+          <p class="setup">To set it up on a real cube, do: <span id="setup-text"></span></p>
+          <p class="setup">The same case with the left hand: <span id="mirror-text"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="site-footer"></div>
   <script src="../../js/nav.js"></script>
   <script src="../../vendor/three.min.js"></script>
@@ -205,6 +231,7 @@
   <script src="js/f2l.js"></script>
   <script src="js/oll.js"></script>
   <script src="js/pll.js"></script>
+  <script src="js/alts.js"></script>
   <script src="js/cfop3d.js"></script>
   <script src="js/cfop.js"></script>
   <script src="js/path.js"></script>

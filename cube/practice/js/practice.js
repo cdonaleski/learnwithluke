@@ -352,7 +352,7 @@
       el.caseSel.appendChild(o);
     };
     add("any", "Any " + STAGES[state.stage].short + " case");
-    add("learnt", count ? "Any I have marked as learnt (" + count + ")" : "Any I have marked as learnt (none yet)", !count);
+    add("learnt", count ? "Any I have marked as learned (" + count + ")" : "Any I have marked as learned (none yet)", !count);
     list.forEach(function (c) { add(idOf(c), nameOf(c)); });
     if (state.caseId === "learnt" && !count) state.caseId = "any";
     el.caseSel.value = state.caseId;
